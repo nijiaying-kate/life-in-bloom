@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v1.3.1 — Multiline quick entry
+
+- Task fields grow to three lines and quick notes to eight, then scroll. Enter saves, Shift + Enter inserts a line break. Drafts retain line breaks.
+- 待办输入框自动增高至 3 行，随手记至 8 行，超出后可滚动。Enter 保存，Shift + Enter 换行，草稿保留换行。
+- タスクは最大3行、メモは最大8行まで自動で広がり、それ以降はスクロールできます。Enter で保存、Shift + Enter で改行。下書きにも改行が残ります。
+
 ## v1.3.0 — Priorities and previews
 
 - Add tasks directly to tomorrow or the following day. Each date keeps its own draft.
