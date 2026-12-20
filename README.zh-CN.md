@@ -56,17 +56,17 @@
 
 Windows 可跳过。Mac 用户在 Chrome 或 Edge 的 PWA 中即可查看日程，无需再打开本地 HTML。
 
-1. 退出旧版「日页同步」，在 macOS 14 及以上用 Swift 命令行工具执行下方命令。点击菜单栏「选择生活记录文件夹」，选择本机私人目录，避开 Git 仓库、共享及云同步目录。
+1. 退出旧版「好好生活日历同步」，在 macOS 14 及以上用 Swift 命令行工具执行下方命令。点击菜单栏「选择生活记录文件夹」，选择本机私人目录，避开 Git 仓库、共享及云同步目录。
 2. 在设置中点「连接苹果日历」，在上述目录中选取 `日历同步/events.js`，仅向可信站点授权读取这个文件。
 3. PWA 运行时每分钟和窗口重新获得焦点时读取缓存。「立即刷新」会重读文件。若需要主动拉取日程，在 Mac 菜单栏点「立即同步」。新版辅助工具可勾选「登录时启动」。
 4. 「断开连接」会移除保存的文件句柄。需要撤销网站权限时请到浏览器设置操作。日程不写入待办备份，文件内容仅按数据解析。
 
 ```sh
-mkdir -p 日页同步.app/Contents/MacOS
-cp Info.plist 日页同步.app/Contents/
-swiftc CalendarSync.swift -o 日页同步.app/Contents/MacOS/Riye
-codesign -s - --force 日页同步.app
-open 日页同步.app
+mkdir -p 好好生活日历同步.app/Contents/MacOS
+cp Info.plist 好好生活日历同步.app/Contents/
+swiftc CalendarSync.swift -o 好好生活日历同步.app/Contents/MacOS/Riye
+codesign -s - --force 好好生活日历同步.app
+open 好好生活日历同步.app
 ```
 
 辅助工具向 macOS 请求完整日历访问权限，代码只读取过去 30 天至未来 90 天的事件标题、时间和全天标记，每分钟更新一次。保留旧版缓存，并在所选目录下写入 `日历同步/events.js`，包含私人信息。可从菜单栏停止同步并清除缓存。
