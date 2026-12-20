@@ -1,5 +1,13 @@
 # Life in Bloom
 
+## v1.3.0 — Priorities and previews
+
+- Add tasks directly to tomorrow or the following day. Each date keeps its own draft.
+- Select the orange star to pin a task. Reorder pinned tasks by dragging. Stars survive rescheduling, restoration and offline use.
+- Trash is available on Today only. Empty it manually after confirmation. Every Monday at 04:00 local time, items deleted before that Monday are cleared. If the app was closed, cleanup runs at next launch. Undated legacy items start their retention period on upgrade.
+- 中文：明日和后日可直接添加待办，橙色星标置顶。回收站仅在今天页显示，每周一凌晨 4 点清理上周及更早删除的内容，也可手动清空。
+- 日本語：明日・明後日の予定にタスクを直接追加できます。オレンジの星で重要なタスクを先頭に固定できます。ゴミ箱は「今日」のみ表示し、毎週月曜の午前4時に前週以前の削除分を消去します。手動でも空にできます。
+
 ## v1.2.0 — Calendar Integration
 
 - Connect the installed Mac planner to the existing helper with read-only access to one file. Refresh, check the timestamp, or disconnect in three languages.
