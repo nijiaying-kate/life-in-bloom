@@ -4,7 +4,7 @@
 
 一个以天为单位的个人日程与生活记录工具。把昨天的进度、今天的安排和接下来两天的计划放在一起，也给随手写下的想法留个位置。
 
-[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.3.0 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
+[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.3.1 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
 
 > 如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上支持这个项目。
 >
