@@ -57,11 +57,11 @@ The optional menu bar helper reads Apple Calendar on macOS 14+. Windows users ca
 The PWA parses the file as data. It does not execute it or add events to planner backups. Event details stay in memory. The browser remembers the file handle and may request permission again. Do not commit the calendar cache.
 
 ```sh
-mkdir -p 日页同步.app/Contents/MacOS
-cp Info.plist 日页同步.app/Contents/
-swiftc CalendarSync.swift -o 日页同步.app/Contents/MacOS/Riye
-codesign -s - --force 日页同步.app
-open 日页同步.app
+mkdir -p 好好生活日历同步.app/Contents/MacOS
+cp Info.plist 好好生活日历同步.app/Contents/
+swiftc CalendarSync.swift -o 好好生活日历同步.app/Contents/MacOS/Riye
+codesign -s - --force 好好生活日历同步.app
+open 好好生活日历同步.app
 ```
 
 Grant calendar access. The helper requests full access but only reads event titles, times and all-day flags from 30 days ago through 90 days ahead. It refreshes the legacy cache and a private copy every minute at `日历同步/events.js`. Use the menu bar to stop and clear it.
