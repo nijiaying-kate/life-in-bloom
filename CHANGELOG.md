@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## Main branch · Folder backups and restore
+
+- Optional automatic saves to `data.json` and daily snapshots on desktop Chrome and Edge.
+- Restore from a copied folder or JSON file, with validation, confirmation, one-step undo and external change detection.
+- English, Simplified Chinese and Japanese instructions. Browser-only storage remains available.
+
 ## v1.0.0 — The First Bloom 🌿
 
 First public release. Plan today, move tasks across days, save notes and review your week, month or year. Includes three languages, local JSON export, Trash and an optional read-only Mac calendar companion.
