@@ -1,0 +1,4 @@
+*.app/
+events.js
+*.json
+.DS_Store
