@@ -6,6 +6,10 @@
 
 [在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.0.0 · 在线版与本地版数据分开，仅本地版可接入苹果日历。
 
+> 如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上支持这个项目。
+>
+> [⭐ Star 项目](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 关注作者](https://github.com/nijiaying-kate)
+
 ![今日安排示例](today.png)
 
 ## 为什么做「好好生活」
