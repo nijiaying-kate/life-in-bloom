@@ -43,15 +43,15 @@ Open the link above or download the repository and open `index.html` in a modern
 On **Windows or macOS**, use desktop Chrome or Edge. In Settings choose a private, dedicated folder outside your project, such as Documents/Life in Bloom. Grant access and check the last saved time. If asked again, use **Back up now** to renew access. The browser keeps its own copy. Browser profiles, the hosted site and local files have separate storage.
 
 - Changes update `data.json` and the current day's `backups/YYYY-MM-DD.json` while the app is running. These are plain JSON files with tasks, notes, drafts, preferences and Trash. They exclude Apple Calendar events. Keep them private.
-- To move, copy the whole folder and select it on the new computer. Confirm the counts before replacing local records. **Restore file** also accepts a daily snapshot or an earlier JSON export. A successful restore retains one previous browser copy for undo. A connected folder receives the restored data.
+- To move, copy the folder excluding `日历同步` and select it on the new computer. Confirm the counts before replacing local records. **Restore file** also accepts a daily snapshot or an earlier JSON export. A successful restore retains one previous browser copy for undo. A connected folder receives the restored data.
 - Use one writer at a time. If the file changes elsewhere, saving pauses. Export your current work before reconnecting. Other browsers can use manual JSON export and restore.
 
 ## Apple Calendar on Mac
 
 The optional menu bar helper reads Apple Calendar on macOS 14+. Windows users can skip this section. The planner works without it.
 
-1. Start the helper. If you already use it, keep the existing one running. Otherwise build it with Swift command line tools using the commands below.
-2. In the installed Chrome or Edge app choose **Settings → Connect Apple Calendar**. Press Cmd+Shift+G and paste `~/Library/Application Support/Riye/events.js`. Select only that file. Grant read access only to a site you trust.
+1. Quit older helpers and build the updated helper below. In its menu select **Choose planner folder** and choose a private, local folder outside Git and cloud storage.
+2. In the installed Chrome or Edge app choose **Settings → Connect Apple Calendar**. Inside your chosen folder select `日历同步/events.js`. Select only that file. Grant read access only to a site you trust.
 3. The planner checks the cache every minute while running and on focus. **Refresh now** rereads the file. Use the helper menu for an immediate calendar sync or optional **Open at login**. Disconnect in Settings to forget the file handle. To revoke site permissions, use browser settings.
 
 The PWA parses the file as data. It does not execute it or add events to planner backups. Event details stay in memory. The browser remembers the file handle and may request permission again. Do not commit the calendar cache.
@@ -64,7 +64,7 @@ codesign -s - --force 日页同步.app
 open 日页同步.app
 ```
 
-Grant calendar access. The helper requests full access but only reads event titles, times and all-day flags from 30 days ago through 90 days ahead. It refreshes a private cache every minute at `~/Library/Application Support/Riye/events.js`. Use the menu bar to stop and clear it.
+Grant calendar access. The helper requests full access but only reads event titles, times and all-day flags from 30 days ago through 90 days ahead. It refreshes the legacy cache and a private copy every minute at `日历同步/events.js`. Use the menu bar to stop and clear it.
 
 ## Project
 
