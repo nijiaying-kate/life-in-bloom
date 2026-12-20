@@ -49,6 +49,14 @@ h2{font-size:17px;font-weight:600}
 time,.dates b,.stats b,.calendarToggle{font-variant-numeric:tabular-nums}
 @media(max-width:720px){nav strong{font-size:clamp(15px,4.5vw,19px)}.hero h1{font-size:20px}.bar h2{font-size:16px}}
 @media(max-width:365px){nav strong{font-size:14px}nav .primary{padding-inline:7px}nav button[aria-label]{padding-inline:3px}}
+.support{padding:15px;border-radius:17px;background:var(--wash);margin-top:14px}
+.support p{font-size:14px;margin:7px 0 12px}
+.supportLinks{display:flex;gap:8px;flex-wrap:wrap}
+.supportLinks a{background:var(--card);color:var(--blue);border-radius:18px;text-decoration:none;padding:7px 11px;font-size:13px;font-weight:600}
+.supportLinks a:hover{text-decoration:underline}
+#invitation{position:fixed;right:16px;bottom:88px;z-index:4;width:min(370px,calc(100% - 32px))}
+#invitation .support{margin:0;box-shadow:0 6px 36px #18251526}
+#invitation button{font-size:21px;line-height:1}
 </style>
 <header><nav><strong class="row"><span id="logo"></span>好好生活</strong><div id="tabs"></div><div class="row"><button aria-label="搜索" onclick="search()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><button id="gear" aria-label="设置" onclick="settings()"></button><button class="primary" onclick="edit()">＋ 新建</button></div></nav></header>
 <main id="app"></main><dialog id="modal"></dialog><div id="toast" hidden></div>
@@ -126,7 +134,33 @@ function trash(x){
  return `<button type="button" class="trash" title="${tr('删除')}" aria-label="${tr('删除')}" onclick="removeItem('${x.id}')"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/></svg></button>`
 }
 function list(xs,carry=false,draggable=false){return xs.map(x=>`<div class="row item" ${draggable?'data-task="'+x.id+'"':''}>${draggable?'<span class="handle" title="'+['拖动排序或改期','Drag to reorder or reschedule','ドラッグで並べ替え・日付変更'][lang]+'" >⠿</span>':''}<button aria-label="${tr('切换完成状态')}" class="check ${x.done?'done':''}" onclick="toggle('${x.id}')">${x.done?icon('tick'):''}</button><button class="grow" onclick="edit('${x.id}')">${esc(displayText(x))}${x.progress?'<br><small>'+esc(displayText(x,"progress").split('\n').at(-1))+'</small>':''}</button>${carry?`<button class="secondary" onclick="move('${x.id}')">${tr('今天继续')}</button>`:'<time>'+timeLabel(x.time)+'</time>'}${trash(x)}</div>`).join('')}
-function toggle(id){let x=get(id);x.done=x.done?'':now();save()}
+const supportCopy=[
+ ['让美好继续生长','如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上点亮一颗星，或关注作者。','Star 项目','关注作者','你已完成 10 个待办！'],
+ ['Help Life in Bloom grow','If this planner makes your day a little easier, you can star the project or follow its creator on GitHub.','Star the project','Follow the creator','You’ve completed 10 tasks!'],
+ ['日々、咲く。を応援する','毎日に少しでも役立ったら、GitHub でスターを付けたり、作者をフォローしたりしていただけるとうれしいです。','スターを付ける','作者をフォロー','タスクを10件達成しました！']
+]
+function supportCard(invite=false){
+ const [title,body,star,follow,milestone]=supportCopy[lang]
+ const author='https://github.com/nijiaying-kate'
+ return `<section class="support"><div class="bar"><b>${invite?milestone:title}</b>${invite?`<button type="button" aria-label="${tr('关闭')}" onclick="this.closest('aside').remove()">×</button>`:''}</div><p>${body}</p><div class="supportLinks"><a href="${author}/life-in-bloom" target="_blank" rel="noopener noreferrer">☆ ${star}</a><a href="${author}" target="_blank" rel="noopener noreferrer">♡ ${follow}</a></div></section>`
+}
+function toggle(id){
+ const x=get(id)
+ x.done=x.done?'':now()
+ let invite=false
+ if(x.done&&!x.demo&&!db.supportSeen){
+   db.completedIds??=[...new Set([...tasks(),...db.trash.map(r=>r.item)].filter(t=>t.type===task&&t.done&&!t.demo&&t.id!==id).map(t=>t.id))]
+   if(!db.completedIds.includes(id))db.completedIds.push(id)
+   if(db.completedIds.length>=10){
+     invite=db.completedIds.length===10
+     db.supportSeen=true
+     delete db.completedIds
+   }
+ }
+ save()
+ if(invite)document.body.insertAdjacentHTML('beforeend',`<aside id="invitation" role="status">${supportCard(true)}</aside>`)
+}
+
 function reschedule(x,d){if(x.d!==d){x.history.push(x.d+' → '+d);x.d=d}}
 function move(id){reschedule(get(id),now());save();tell(tr('已加入今天'))}
 function journal(d){return notes(d).map(x=>`<div class="item"><div class="bar"><span class="tag">${tr(noteType(x))}</span><div class="row"><time>${timeLabel(x.time)}</time>${trash(x)}</div></div><button class="noteText" onclick="edit('${x.id}')">${esc(displayText(x))}</button></div>`).join('')}
@@ -408,7 +442,7 @@ function restoreItem(id){
 function settings(){
 sheet(tr('设置'),`<label>${tr('语言')}<select id="language">${languages()}</select></label><label>${tr('苹果日历 · 本机只读')}</label><small>${calendar?tr('上次同步')+' '+new Date(calendar.updated).toLocaleString(locale):tr('未连接，请打开「日页同步」并授权后刷新页面。')}</small><label>${tr('外观')}<select id="theme">${options(['系统','浅色','深色'],db.theme)}</select></label>
 <label>${tr('每日提醒时间')}<input type="time" id="remind" value="${db.remind}"></label><small>${tr('仅在网页打开且运行时提示，清空时间可关闭。数据保存在当前浏览器。')}</small>
-<footer><button type="button" onclick="delete db.layout;save();tell(tr('已恢复默认布局'));modal.close()">${tr('恢复默认布局')}</button><button type="button" onclick="backup()">${tr('导出本地备份')}</button><button type="button" onclick="modal.close();brief()">${tr('预览提醒')}</button>${db.items.some(x=>x.demo)?'<button type="button" class="red" onclick="clearDemo()">'+tr('清除示例数据')+'</button>':''}</footer>`,()=>{db.language=$('language').value;db.theme=$('theme').value;db.remind=$('remind').value})}
+<footer><button type="button" onclick="delete db.layout;save();tell(tr('已恢复默认布局'));modal.close()">${tr('恢复默认布局')}</button><button type="button" onclick="backup()">${tr('导出本地备份')}</button><button type="button" onclick="modal.close();brief()">${tr('预览提醒')}</button>${db.items.some(x=>x.demo)?'<button type="button" class="red" onclick="clearDemo()">'+tr('清除示例数据')+'</button>':''}</footer>${supportCard()}`,()=>{$('invitation')?.remove();db.language=$('language').value;db.theme=$('theme').value;db.remind=$('remind').value})}
 function clearDemo(){if(confirm(tr('清除未编辑的示例内容？'))){db.items=db.items.filter(x=>!x.demo);modal.close();save()}}
 function brief(){const n=tasks().filter(x=>!x.done&&x.d<=now()).length;tell(['今天还有 '+n+' 件待办（含遗留）','Tasks due or overdue: '+n,'本日までの未完了タスク：'+n+'件'][lang])}
 setInterval(()=>{if(db.remind===clock()&&db.last!==now()){db.last=now();save();brief()}},10000)
