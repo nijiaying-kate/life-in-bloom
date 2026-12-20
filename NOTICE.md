@@ -1,0 +1,1 @@
+The MIT license covers the source code. The Life in Bloom brand, Flower Clock icon, study illustration (including embedded image data) and screenshots are excluded. All rights reserved by nijiaying-kate to the extent applicable. The icon and illustration were created with AI assistance.

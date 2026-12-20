@@ -1,0 +1,47 @@
+English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+# Life in Bloom
+
+**好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
+
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.0.0 — The First Bloom](CHANGELOG.md)
+
+![Today with sample tasks, notes and a two-day preview](today.png)
+
+## Why I built it
+
+My calendar could tell me when a meeting started. The next morning, it couldn't tell me where I had stopped working. I wanted to leave one sentence for my future self, then see it beside today's plans and the next two days.
+
+I kept picturing an open window, a curtain lifting in the breeze, sunlight on a wooden desk and a latte within reach. Even on a busy day, I wanted opening my planner to feel a little like sitting down at that desk.
+
+## A day in the planner
+
+- **Morning.** Read yesterday's progress and carry a task forward. Expand the date to browse the month.
+- **During the day.** Drag cards to rearrange your desk. Reorder tasks or drop one onto tomorrow. Capture an idea now and turn it into a task later.
+- **Looking back.** Pick a bar to revisit a day or month. Write a reflection in your own words. The chart helps you remember what happened without scoring your day.
+
+![Weekly review using sample data](review.png)
+
+## Getting started
+
+Open the link above or download the repository and open `index.html` in a modern browser. No account or build step required. Settings include English, Simplified Chinese, Japanese, appearance, sample removal and JSON export. Reminders require the page to be running.
+
+Records, preferences and Trash stay in browser storage. The online and local versions have separate data. Moving the file, changing browsers or clearing site data may make records unavailable. Keep exports private. There is no in-app import yet.
+
+**Optional Apple Calendar integration** works only with the local file. On macOS 14+ with Swift command line tools, replace `YOUR_MAC_USERNAME` in your private copy of `index.html` with your home folder name. Keep that edit out of Git. From the repository root run:
+
+```sh
+mkdir -p 日页同步.app/Contents/MacOS
+cp Info.plist 日页同步.app/Contents/
+swiftc CalendarSync.swift -o 日页同步.app/Contents/MacOS/Riye
+codesign -s - --force 日页同步.app
+open 日页同步.app
+```
+
+Grant calendar access and refresh the local page. The helper requests full access but only reads event titles, times and all-day flags from 30 days ago through 90 days ahead. It refreshes a private cache every minute at `~/Library/Application Support/Riye/events.js`. Use the menu bar to stop and clear it. Your browser must allow local scripts.
+
+## Project
+
+Created by **nijiaying-kate**. The Flower Clock brings together a calendar's sense of time and a flower opening at its own pace. [Daybook](https://github.com/joseamijares/daybook) and [Taskmana](https://github.com/billye2/taskmana-mobile) inspired the planning workflow.
+
+[MIT for code](LICENSE) · [Brand and artwork exclusions](NOTICE.md) · [Design history](CHANGELOG.md)
