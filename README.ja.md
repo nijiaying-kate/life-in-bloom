@@ -4,7 +4,7 @@
 
 昨日の続きを、今日の予定のそばに。ふと思いついたことも一緒に残せる、日々の手帳です。
 
-[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.3.0 開発の歩み](CHANGELOG.md)
+[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.3.1 開発の歩み](CHANGELOG.md)
 
 > 「日々、咲く。」が毎日の暮らしに役立ったら、GitHub で応援していただけるとうれしいです。
 >
