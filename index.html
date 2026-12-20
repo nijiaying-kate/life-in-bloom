@@ -57,6 +57,8 @@ time,.dates b,.stats b,.calendarToggle{font-variant-numeric:tabular-nums}
 #invitation{position:fixed;right:16px;bottom:88px;z-index:4;width:min(370px,calc(100% - 32px))}
 #invitation .support{margin:0;box-shadow:0 6px 36px #18251526}
 #invitation button{font-size:21px;line-height:1}
+#backupIntro{display:flex;align-items:center;justify-content:center;background:var(--wash);padding:6px;font-size:13px}
+#folderSettings{margin-top:15px;padding:14px;background:var(--wash);border-radius:15px}#folderSettings small{display:block;margin:5px 0;overflow-wrap:anywhere}#folderSettings footer{gap:5px}#folderSettings button{background:var(--card);padding:7px 10px}#toast{max-width:92vw;white-space:normal}
 </style>
 <header><nav><strong class="row"><span id="logo"></span>好好生活</strong><div id="tabs"></div><div class="row"><button aria-label="搜索" onclick="search()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><button id="gear" aria-label="设置" onclick="settings()"></button><button class="primary" onclick="edit()">＋ 新建</button></div></nav></header>
 <main id="app"></main><dialog id="modal"></dialog><div id="toast" hidden></div>
@@ -75,6 +77,7 @@ const wd=s=>format(s,{weekday:'short'}),md=s=>format(s,{month:'short',day:'numer
 function format(s,o){return date(s).toLocaleDateString(locale,o)}
 function timeLabel(s){return !s||lang!==1?s:new Date('2000-01-01T'+s).toLocaleTimeString(locale,{hour:'numeric',minute:'2-digit'})}
 
+const hadData=!!localStorage.getItem('riye1')
 let day=now(),page=0,db=JSON.parse(localStorage.getItem('riye1')||'null'),timer
 const task='待办',types=[task,'随手记']
 const noteType=x=>['想法','日记','备忘'].includes(x.type)?'随手记':x.type
@@ -121,7 +124,184 @@ const views=(suffix)=>['周','月','年'].map(s=>tr(s+suffix))
 const languages=()=>['auto','zh','en','ja'].map((v,i)=>`<option value="${v}" ${v===(db.language||'auto')?'selected':''}>${[tr('跟随系统'),'简体中文','English','日本語'][i]}</option>`).join('')
 window.addEventListener('languagechange',()=>{if(!db.language||db.language==='auto')render()})
 
-function persist(){try{localStorage.setItem('riye1',JSON.stringify(db))}catch{tell(tr('本地存储不可用，数据仅本次有效'))}}
+// Folder handles stay in this browser. Only the planner data goes into JSON files.
+const msg=(...texts)=>texts[lang]
+const rw={mode:'readwrite'}
+let connection=null, syncState='off', syncQueue=Promise.resolve(), flushTimer
+function folderStore(value){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('bloom-folders',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('handles')
+ req.onerror=()=>reject(req.error)
+ req.onsuccess=()=>{
+ const conn=req.result,tx=conn.transaction('handles',value===undefined?'readonly':'readwrite'),store=tx.objectStore('handles')
+ const r=value===undefined?store.get('daily'):value?store.put(value,'daily'):store.delete('daily')
+ tx.oncomplete=()=>{conn.close();resolve(r.result)}
+ tx.onabort=()=>{conn.close();reject(tx.error)}
+ }
+ })
+}
+function statusText(){
+ return ({
+ off:msg('仅保存在浏览器','Browser storage only','ブラウザ内のみに保存'),
+ busy:msg('正在备份…','Saving…','保存中…'),
+ ok:msg('上次备份','Last saved','最終保存')+' '+(connection?.saved?new Date(connection.saved).toLocaleString(locale):''),
+ auth:msg('请重新授权文件夹','Allow folder access again','フォルダへのアクセスを再許可してください'),
+ conflict:msg('文件已变动，已暂停写入。请导出当前记录，再重新选择文件夹。','File changed. Saving paused. Export your records and reselect the folder.','ファイルが変更されました。保存を停止しました。書き出してからフォルダを選び直してください。'),
+ error:msg('备份失败，请检查磁盘和权限','Backup failed. Check storage and permissions.','保存できません。空き容量と権限をご確認ください。')
+ })[syncState]
+}
+function notifyState(state){
+ const changed=syncState!==state
+ syncState=state
+ if($('folderStatus'))$('folderStatus').textContent=(connection?connection.handle.name+' · ':'')+statusText()
+ if(changed&&['auth','error','conflict'].includes(state))tell(statusText())
+}
+function storageControls(){
+ const pick=msg('选择文件夹','Choose folder','フォルダを選択')
+ return `<section id="folderSettings"><b>${msg('自动备份与恢复','Backup and restore','自動保存と復元')}</b>
+ <small id="folderStatus"></small>
+ <small>${window.showDirectoryPicker?msg('选择私人文件夹。明文保存 data.json 和每日快照，含草稿与回收站。','Choose a private folder. Plain JSON includes drafts and Trash.','個人用フォルダを選択してください。下書きとゴミ箱を含む平文 JSON が保存されます。'):msg('自动写入需桌面版 Chrome 或 Edge。可手动导出、恢复。','Use desktop Chrome or Edge for automatic backups. Manual export and restore are available.','自動保存にはパソコン版 Chrome または Edge が必要です。手動の書き出しと復元は可能です。')}</small>
+ <footer>${window.showDirectoryPicker?`<button type="button" onclick="pickFolder()">${pick}</button>`:''}
+ ${connection?`<button type="button" onclick="resumeSync()">${msg('立即备份','Back up now','今すぐ保存')}</button><button type="button" onclick="disconnect()">${msg('断开','Disconnect','解除')}</button>`:''}
+ <button type="button" onclick="$('importJSON').click()">${msg('从文件恢复','Restore file','ファイルから復元')}</button>
+ <input hidden type="file" id="importJSON" accept=".json,application/json" onchange="if(this.files[0])importSnapshot(this.files[0]);this.value=''">
+ ${localStorage.getItem('bloom-before-restore')?`<button type="button" onclick="importSnapshot(new Blob([localStorage.getItem('bloom-before-restore')]))">${msg('恢复上次替换前的数据','Undo last restore','前回の復元を取り消す')}</button>`:''}</footer></section>`
+}
+function refreshControls(){
+ if($('folderSettings'))$('folderSettings').outerHTML=storageControls()
+ notifyState(syncState)
+}
+async function fileText(dir,name){
+ try{return await (await (await dir.getFileHandle(name)).getFile()).text()}
+ catch(e){if(e.name==='NotFoundError')return null;throw e}
+}
+async function putFile(dir,name,text){
+ const file=await dir.getFileHandle(name,{create:true})
+ const writer=await file.createWritable()
+ try{await writer.write(text);await writer.close()}catch(e){await writer.abort().catch(()=>{});throw e}
+}
+function enqueue(job){
+ syncQueue=syncQueue.then(job).catch(e=>{if(e.name!=='AbortError')notifyState('error')})
+ return syncQueue
+}
+async function writeSnapshot(c,text,stamp){
+ if(!c||connection!==c||syncState==='conflict')return
+ if(await c.handle.queryPermission(rw)!=='granted')return notifyState('auth')
+ const existing=await fileText(c.handle,'data.json')
+ if(existing!==c.last&&existing!==text)return notifyState('conflict')
+ const dir=await c.handle.getDirectoryHandle('backups',{create:true})
+ const name=stamp+'.json',prior=await fileText(dir,name)
+ if(prior!==null&&prior!==text&&prior!==c.daily&&prior!==existing){
+   if(!c.fresh||existing===null||c.day)return notifyState('conflict')
+   checkedSnapshot(prior)
+   await putFile(dir,stamp+'-previous-'+crypto.randomUUID()+'.json',prior)
+ }
+ delete c.fresh
+ notifyState('busy')
+ if(existing!==text)await putFile(c.handle,'data.json',text)
+ c.last=text
+ if(prior!==text)await putFile(dir,name,text)
+ c.daily=text;c.day=stamp;c.saved=Date.now()
+ await folderStore(c)
+ notifyState('ok')
+}
+function flushFolder(){
+ clearTimeout(flushTimer)
+ const c=connection
+ if(!c||['conflict','auth'].includes(syncState))return
+ const text=JSON.stringify(db),stamp=now()
+ return enqueue(()=>writeSnapshot(c,text,stamp))
+}
+function persist(draftOnly=false){
+ try{localStorage.setItem('riye1',JSON.stringify(db))}catch{tell(tr('本地存储不可用，数据仅本次有效'))}
+ if(!connection)return
+ clearTimeout(flushTimer)
+ if(draftOnly)flushTimer=setTimeout(flushFolder,450)
+ else flushFolder()
+}
+function checkedSnapshot(raw){
+ const data=JSON.parse(raw),ids=new Set(),safeId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id)
+ const validDay=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&key(date(d))===d
+ const validTime=t=>typeof t==='string'&&/^(?:|(?:[01]\d|2[0-3]):[0-5]\d)$/.test(t)
+ function check(ok){if(!ok)throw Error('invalid')}
+ check(Array.isArray(data.items))
+ data.trash??=[];data.drafts??={}
+ check(Array.isArray(data.trash)&&typeof data.drafts==='object'&&!Array.isArray(data.drafts)&&Object.values(data.drafts).every(v=>typeof v==='string'))
+ for(const r of data.trash)check(Number.isInteger(r.index)&&Number.isInteger(r.rank))
+ for(const x of [...data.items,...data.trash.map(r=>r.item)]){
+ check(safeId(x.id)&&!ids.has(x.id)&&typeof x.text==='string'&&validDay(x.d)&&validTime(x.time)&&['待办','随手记','日记','想法','备忘'].includes(x.type))
+ ids.add(x.id)
+ check((x.done===''||validDay(x.done))&&typeof x.progress==='string'&&Array.isArray(x.history)&&x.history.every(h=>typeof h==='string')&&(!x.target||safeId(x.target)))
+ }
+ check(validTime(data.remind)&&['浅色','深色','系统'].includes(data.theme)&&[undefined,'auto','zh','ja','en'].includes(data.language))
+ if(data.layout)check(Array.isArray(data.layout)&&data.layout.length===2&&data.layout.every(Array.isArray)&&JSON.stringify(data.layout.flat().sort())===JSON.stringify(defaultLayout.flat().sort()))
+ if(data.order)check(typeof data.order==='object'&&!Array.isArray(data.order)&&Object.entries(data.order).every(([d,ids])=>validDay(d)&&Array.isArray(ids)&&ids.every(safeId)))
+ if(data.completedIds)check(Array.isArray(data.completedIds)&&data.completedIds.every(safeId))
+ return data
+}
+function restoreData(raw){
+ let data
+ try{data=checkedSnapshot(raw)}catch{alert(msg('文件不是有效的好好生活备份。','Invalid Life in Bloom backup.','有効なバックアップではありません。'));return false}
+ const t=data.items.filter(x=>x.type===task).length,n=data.items.length-t
+ if(!confirm(msg(`恢复 ${t} 条待办、${n} 条随手记？将替换当前数据和设置，并保留一份恢复前副本。`,`Restore ${t} tasks and ${n} notes? This replaces current records and settings. A previous copy will be kept.`,`タスク${t}件、メモ${n}件を復元しますか？現在の記録と設定を置き換え、直前のデータを保存します。`)))return false
+ try{
+ localStorage.setItem('bloom-before-restore',JSON.stringify(db))
+ localStorage.setItem('riye1',JSON.stringify(data))
+ }catch{alert(msg('浏览器空间不足，未恢复。','Insufficient browser storage. Restore canceled.','容量不足のため復元を中止しました。'));return false}
+ db=data;modal.close();go(now());tell(msg('已恢复','Restored','復元しました'));return true
+}
+async function importSnapshot(file){
+ const raw=await file.text()
+ return enqueue(async()=>{if(restoreData(raw)&&connection){await writeSnapshot(connection,JSON.stringify(db),now());if(syncState!=='ok')tell(statusText())}})
+}
+async function pickFolder(){
+ try{
+ const handle=await window.showDirectoryPicker({id:'bloom-records',mode:'readwrite',startIn:'documents'})
+ await enqueue(async()=>{
+ const last=await fileText(handle,'data.json')
+ if(last===null){
+ try{
+ const older=await handle.getDirectoryHandle('backups')
+ for await(const name of older.keys())if(name.endsWith('.json')){alert(msg('检测到历史快照。请先从文件恢复，再选择一个空文件夹。','Snapshots found. Restore a file first, then choose an empty folder.','過去のバックアップがあります。ファイルを復元してから空のフォルダを選んでください。'));return}
+ }catch(e){if(e.name!=='NotFoundError')throw e}
+ }
+ if(last!==null&&last!==JSON.stringify(db)&&!restoreData(last))return
+ const c={handle,last,fresh:true}
+ await folderStore(c);connection=c;syncState='off';refreshControls()
+ await writeSnapshot(c,JSON.stringify(db),now())
+ localStorage.setItem('bloom-intro','1');$('backupIntro')?.remove()
+ if(syncState==='ok')tell(msg('文件夹已连接','Folder connected','フォルダに接続しました'))
+ })
+ }catch(e){if(e.name!=='AbortError')notifyState('error')}
+}
+async function resumeSync(){
+ const c=connection
+ if(!c)return
+ try{
+ if(await c.handle.requestPermission(rw)!=='granted')return notifyState('auth')
+ if(connection!==c||syncState==='conflict')return tell(statusText())
+ syncState='off';await flushFolder()
+ }catch{notifyState('error')}
+}
+function disconnect(){
+ return enqueue(async()=>{await folderStore(null);connection=null;notifyState('off');refreshControls()})
+}
+async function initFolder(){
+ if(!window.showDirectoryPicker)return
+ try{
+ const saved=await folderStore()
+ if(saved&&!hadData)await folderStore(null)
+ if(saved&&!connection&&hadData){
+ connection=saved.handle?saved:{handle:saved,last:null}
+ refreshControls();await flushFolder()
+ }else if(!connection&&!localStorage.getItem('bloom-intro')){
+ $('app').insertAdjacentHTML('beforebegin',`<div id="backupIntro"><button class="link" onclick="pickFolder()">${msg('选择私人文件夹，开启每日备份','Choose a private folder for daily backups','個人用フォルダで毎日のバックアップを開始')}</button><button onclick="localStorage.setItem('bloom-intro','1');this.parentNode.remove()">${msg('稍后','Later','後で')}</button></div>`)
+ }
+ }catch{notifyState('error')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||connection?.day!==now())flushFolder()})
+setInterval(()=>{if(connection&&syncState==='ok'&&connection.day!==now())flushFolder()},60000)
 function save(){persist();render()}
 function go(d,p=0){filter=-1;day=d;page=p;render();scrollTo(0,0)}
 function shift(n){let d=date(day);if(page===2&&span){d.setDate(1);d.setMonth(d.getMonth()+n*(span===1?1:12));go(key(d),2)}else if(page===1){d.setDate(1);d.setMonth(d.getMonth()+n);go(key(d),1)}else go(add(day,n*7),page)}
@@ -299,7 +479,7 @@ function stopDrag(e){
 }
 for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,stopDrag)
 window.addEventListener('keydown',e=>{if(e.key==='Escape')stopDrag()})
-function draft(k,v){db.drafts[k]=v;persist()}
+function draft(k,v){db.drafts[k]=v;persist(true)}
 function addTask(e){
  e.preventDefault()
  const title=$('taskTitle').value.trim()
@@ -397,7 +577,7 @@ sheet(id?tr('编辑')+' · '+tr(noteType(x)):tr('新建'),`
 ${id&&x.type===task?'':`<select id="kind" onchange="$('progress').hidden=this.value!=='待办'">${options(types,noteType(x))}</select>`}
 <textarea id="text" required placeholder="${tr('写点什么…')}" autofocus>${esc(displayText(x))}</textarea>
 <div class="row"><input id="date" type="date" required value="${x.d}"><input id="time" type="time" value="${x.time}"></div>
-<div id="progress" ${x.type===task?'':'hidden'}><label>${tr('进度记录')}</label><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(displayText(x,"progress"))}</p><input id="update" placeholder="${tr('做到哪了？')}"><small>${x.history.join('<br>')}${x.done?'<br>'+tr('完成于')+' '+x.done:''}</small></div>
+<div id="progress" ${x.type===task?'':'hidden'}><label>${tr('进度记录')}</label><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(displayText(x,"progress"))}</p><input id="update" placeholder="${tr('做到哪了？')}"><small>${x.history.map(esc).join('<br>')}${x.done?'<br>'+tr('完成于')+' '+x.done:''}</small></div>
 <footer>${id?`<button type="button" class="red" onclick="removeItem('${id}')">${tr('删除')}</button>`+(x.type===task?`<button type="button" onclick="$('date').value=add($('date').value,1)">${tr('推迟一天')}</button>`:get(x.target)?`<button type="button" onclick="edit('${x.target}')">${tr('关联待办')}</button>`:`<button type="button" onclick="if(this.form.reportValidity()&&$('text').value.trim()){this.form.requestSubmit();edit('',0,'${id}')} ">${tr('转为待办')}</button>`):''}</footer>`,()=>{
 let text=$('text').value.trim();if(!text){$('text').focus();return false}
 if(x.demo)x.progress=displayText(x,'progress')
@@ -442,10 +622,12 @@ function restoreItem(id){
 function settings(){
 sheet(tr('设置'),`<label>${tr('语言')}<select id="language">${languages()}</select></label><label>${tr('苹果日历 · 本机只读')}</label><small>${calendar?tr('上次同步')+' '+new Date(calendar.updated).toLocaleString(locale):tr('未连接，请打开「日页同步」并授权后刷新页面。')}</small><label>${tr('外观')}<select id="theme">${options(['系统','浅色','深色'],db.theme)}</select></label>
 <label>${tr('每日提醒时间')}<input type="time" id="remind" value="${db.remind}"></label><small>${tr('仅在网页打开且运行时提示，清空时间可关闭。数据保存在当前浏览器。')}</small>
-<footer><button type="button" onclick="delete db.layout;save();tell(tr('已恢复默认布局'));modal.close()">${tr('恢复默认布局')}</button><button type="button" onclick="backup()">${tr('导出本地备份')}</button><button type="button" onclick="modal.close();brief()">${tr('预览提醒')}</button>${db.items.some(x=>x.demo)?'<button type="button" class="red" onclick="clearDemo()">'+tr('清除示例数据')+'</button>':''}</footer>${supportCard()}`,()=>{$('invitation')?.remove();db.language=$('language').value;db.theme=$('theme').value;db.remind=$('remind').value})}
+${storageControls()}
+<footer><button type="button" onclick="delete db.layout;save();tell(tr('已恢复默认布局'));modal.close()">${tr('恢复默认布局')}</button><button type="button" onclick="backup()">${tr('导出本地备份')}</button><button type="button" onclick="modal.close();brief()">${tr('预览提醒')}</button>${db.items.some(x=>x.demo)?'<button type="button" class="red" onclick="clearDemo()">'+tr('清除示例数据')+'</button>':''}</footer>${supportCard()}`,()=>{$('invitation')?.remove();db.language=$('language').value;db.theme=$('theme').value;db.remind=$('remind').value});notifyState(syncState)}
 function clearDemo(){if(confirm(tr('清除未编辑的示例内容？'))){db.items=db.items.filter(x=>!x.demo);modal.close();save()}}
 function brief(){const n=tasks().filter(x=>!x.done&&x.d<=now()).length;tell(['今天还有 '+n+' 件待办（含遗留）','Tasks due or overdue: '+n,'本日までの未完了タスク：'+n+'件'][lang])}
 setInterval(()=>{if(db.remind===clock()&&db.last!==now()){db.last=now();save();brief()}},10000)
 save()
+initFolder()
 loadCalendar();setInterval(loadCalendar,60000);window.addEventListener("focus",loadCalendar)
 </script></html>
