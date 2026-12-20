@@ -4,13 +4,21 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.0.0 — The First Bloom](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.1.0 — Desktop Edition](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
 > [⭐ Star the project](https://github.com/nijiaying-kate/life-in-bloom) · [♡ Follow the creator](https://github.com/nijiaying-kate)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
+
+## Install on Mac or Windows
+
+1. Open the [online planner](https://nijiaying-kate.github.io/life-in-bloom/) in a regular Chrome or Edge window. Use the same browser profile you normally use for the online planner.
+2. Select **Install app** at the top or in Settings and confirm in the browser. If the prompt is unavailable, use the browser's install menu. On supported Macs, Safari also offers **File → Add to Dock**.
+3. Wait for **Ready offline** in Settings before disconnecting. Launch Life in Bloom from your apps or pin it to the Windows taskbar or Mac Dock. When a new version is ready, save open edits and choose **Update and restart**.
+
+The installed app can run offline after setup. Clearing browser site data can erase both offline files and records. Back up first. A downloaded HTML file, another browser or a separate app profile can have different storage. Export JSON from the old copy and restore it in the new one. The Apple Calendar helper still requires the local HTML file. Reminders only run while the page is active.
 
 ## Why I built it
 
