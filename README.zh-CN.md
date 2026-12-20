@@ -4,13 +4,21 @@
 
 一个以天为单位的个人日程与生活记录工具。把昨天的进度、今天的安排和接下来两天的计划放在一起，也给随手写下的想法留个位置。
 
-[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.0.0 · 在线版与本地版数据分开，仅本地版可接入苹果日历。
+[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.1.0 · 在线版与本地版数据分开，仅本地版可接入苹果日历。
 
 > 如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上支持这个项目。
 >
 > [⭐ Star 项目](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 关注作者](https://github.com/nijiaying-kate)
 
 ![今日安排示例](today.png)
+
+## 在 Mac 和 Windows 上安装
+
+1. 用平时访问在线版的 Chrome 或 Edge 用户配置，打开[在线版](https://nijiaying-kate.github.io/life-in-bloom/)，避免使用无痕窗口。
+2. 点击顶部或设置中的「安装到桌面」，按浏览器提示确认。没有弹窗时可从浏览器菜单安装。支持此功能的 Mac 也可在 Safari 选择「文件 → 添加到程序坞」。
+3. 在设置中看到「已可离线使用」后再断网。以后从应用列表打开，或固定到 Windows 任务栏、Mac 程序坞。出现更新提示时，先保存编辑，再点「更新并重启」。
+
+清除网站数据可能同时移除离线文件和记录，请先备份。下载的 HTML、其他浏览器和独立应用配置可能使用不同的存储空间。迁移时从原版导出 JSON，再在新应用中恢复。苹果日历辅助工具仍需搭配本地 HTML，提醒需页面运行。
 
 ## 为什么做「好好生活」
 
