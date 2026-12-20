@@ -4,13 +4,21 @@
 
 昨日の続きを、今日の予定のそばに。ふと思いついたことも一緒に残せる、日々の手帳です。
 
-[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.0.0 開発の歩み](CHANGELOG.md)
+[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.1.0 開発の歩み](CHANGELOG.md)
 
 > 「日々、咲く。」が毎日の暮らしに役立ったら、GitHub で応援していただけるとうれしいです。
 >
 > [⭐ スターを付ける](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 作者をフォロー](https://github.com/nijiaying-kate)
 
 ![サンプルデータを使った今日の画面](today.png)
+
+## Mac・Windows にインストール
+
+1. いつもの Chrome または Edge の通常ウィンドウで[オンライン版](https://nijiaying-kate.github.io/life-in-bloom/)を開きます。
+2. 画面上部または設定の「アプリをインストール」を押して確認します。ダイアログが出ない場合はブラウザのメニューを使います。対応する Mac の Safari では「ファイル → Dock に追加」も利用できます。
+3. 設定で「オフラインで利用可能」と表示されたら、ネットに接続していなくても起動できます。Windows のタスクバーや Mac の Dock に固定できます。更新のお知らせが出たら、編集中の内容を保存して「更新して再起動」を選びます。
+
+サイトデータの削除で記録とオフライン用ファイルが消える場合があります。事前にバックアップしてください。ローカル HTML、別のブラウザやプロファイルから移行する場合は JSON を書き出して新しいアプリで復元します。Apple カレンダーとの連携には引き続きローカル HTML が必要です。通知にはページの実行が必要です。
 
 ## 作ったきっかけ
 
