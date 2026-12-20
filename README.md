@@ -30,7 +30,13 @@ I kept picturing an open window, a curtain lifting in the breeze, sunlight on a 
 
 Open the link above or download the repository and open `index.html` in a modern browser. No account or build step required. Settings include English, Simplified Chinese, Japanese, appearance, sample removal and JSON export. Reminders require the page to be running.
 
-Records, preferences and Trash stay in browser storage. The online and local versions have separate data. Moving the file, changing browsers or clearing site data may make records unavailable. Keep exports private. There is no in-app import yet.
+### Backups and switching computers
+
+On **Windows or macOS**, use desktop Chrome or Edge. In Settings choose a private, dedicated folder outside your project, such as Documents/Life in Bloom. Grant access and check the last saved time. If asked again, use **Back up now** to renew access. The browser keeps its own copy. Browser profiles, the hosted site and local files have separate storage.
+
+- Changes update `data.json` and the current day's `backups/YYYY-MM-DD.json` while the app is running. These are plain JSON files with tasks, notes, drafts, preferences and Trash. They exclude Apple Calendar events. Keep them private.
+- To move, copy the whole folder and select it on the new computer. Confirm the counts before replacing local records. **Restore file** also accepts a daily snapshot or an earlier JSON export. A successful restore retains one previous browser copy for undo. A connected folder receives the restored data.
+- Use one writer at a time. If the file changes elsewhere, saving pauses. Export your current work before reconnecting. Other browsers can use manual JSON export and restore.
 
 **Optional Apple Calendar integration** works only with the local file. On macOS 14+ with Swift command line tools, replace `YOUR_MAC_USERNAME` in your private copy of `index.html` with your home folder name. Keep that edit out of Git. From the repository root run:
 
