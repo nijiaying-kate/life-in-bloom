@@ -6,6 +6,10 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 [Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.0.0 — The First Bloom](CHANGELOG.md)
 
+> If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
+>
+> [⭐ Star the project](https://github.com/nijiaying-kate/life-in-bloom) · [♡ Follow the creator](https://github.com/nijiaying-kate)
+
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
 ## Why I built it
