@@ -6,6 +6,10 @@
 
 [ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.0.0 開発の歩み](CHANGELOG.md)
 
+> 「日々、咲く。」が毎日の暮らしに役立ったら、GitHub で応援していただけるとうれしいです。
+>
+> [⭐ スターを付ける](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 作者をフォロー](https://github.com/nijiaying-kate)
+
 ![サンプルデータを使った今日の画面](today.png)
 
 ## 作ったきっかけ
