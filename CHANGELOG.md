@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v1.2.0 — Calendar Integration
+
+- Connect the installed Mac planner to the existing helper with read-only access to one file. Refresh, check the timestamp, or disconnect in three languages.
+- The optional Mac helper now includes a login toggle and a Finder shortcut.
+- Windows users retain offline planning and folder backups without the Mac helper.
+
 ## v1.1.0 — Desktop Edition
 
 - Install Life in Bloom from the hosted site on macOS or Windows. The Flower Clock icon opens a standalone window.
