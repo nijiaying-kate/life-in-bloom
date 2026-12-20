@@ -1,6 +1,12 @@
 # Life in Bloom
 
-## Main branch · Folder backups and restore
+## v1.1.0 — Desktop Edition
+
+- Install Life in Bloom from the hosted site on macOS or Windows. The Flower Clock icon opens a standalone window.
+- The service worker stores the planner shell for offline launches. New versions are checked online and can be applied after saving edits.
+- Install guidance, offline status and update controls are available in English, Simplified Chinese and Japanese. The existing storage key and site URL are unchanged.
+
+### Folder backups and restore
 
 - Optional automatic saves to `data.json` and daily snapshots on desktop Chrome and Edge.
 - Restore from a copied folder or JSON file, with validation, confirmation, one-step undo and external change detection.
