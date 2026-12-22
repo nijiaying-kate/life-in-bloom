@@ -4,7 +4,8 @@
 <key>CFBundleDisplayName</key><string>好好生活 · 日历同步</string>
 <key>CFBundleName</key><string>好好生活日历同步</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>140</string><key>CFBundleShortVersionString</key><string>1.4.0</string>
+<key>CFBundleVersion</key><string>141</string><key>CFBundleShortVersionString</key><string>1.4.1</string>
 <key>LSUIElement</key><true/>
 <key>NSCalendarsFullAccessUsageDescription</key><string>读取过去30天至未来90天的日程标题和时间，在本机「好好生活」中展示，不修改日历。</string>
+<key>NSDocumentsFolderUsageDescription</key><string>在所选生活记录文件夹中同步日历和已开启的活动记录，供回顾页读取。</string>
 </dict></plist>

@@ -28,7 +28,9 @@ func clearCache() {
     if let target = sharedFile { try? FileManager.default.removeItem(at:target) }
 }
 func sync() {
-    guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else {
+    let access = EKEventStore.authorizationStatus(for: .event)
+    if access == .notDetermined {return}
+    guard access == .fullAccess else {
         clearCache()
         status.button?.title = label("日历 · 未授权","Calendar · No access","未許可")
         return
@@ -62,7 +64,7 @@ class Actions:NSObject {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
-        panel.message = label("选择私人生活记录文件夹，请避开共享或云同步目录。","Choose a private local planner folder outside shared or cloud storage.","共有・クラウド同期されない個人用の記録フォルダを選択してください。")
+        panel.message = label("选择私人生活记录文件夹。日历和已开启的活动记录会写入此处，请避开共享或云同步目录。","Choose a private local folder for calendars and enabled activity logs. Avoid shared or cloud folders.","共有・クラウド同期されないカレンダーと有効なアクティビティ記録用の個人フォルダを選択してください。")
         NSApp.activate(ignoringOtherApps:true)
         guard panel.runModal() == .OK, let root = panel.url else { return }
         let next = root.appendingPathComponent("日历同步/events.js")
@@ -74,6 +76,7 @@ class Actions:NSObject {
         }
         let old = sharedFile
         UserDefaults.standard.set(root.path,forKey:folderKey)
+        if activityItem.state == .on {publishReview(meter.log)}
         sync()
         if let old, old != next, FileManager.default.fileExists(atPath:next.path) {
             try? FileManager.default.removeItem(at:old)
@@ -98,7 +101,10 @@ class Actions:NSObject {
             SMAppService.openSystemSettingsLoginItems()
         }
     }
-    @objc func refresh(){sync()}
+    @objc func refresh(){
+        if activityItem.state == .on {publishReview(meter.log)}
+        sync()
+    }
     @objc func stop(){if activityItem.state == .on {try? writeActivity()};clearCache();app.terminate(nil)}
 }
 // Private, category-only activity intervals in Unix seconds. Never read window titles.
@@ -144,6 +150,56 @@ struct Meter {
         pending.intervals.removeAll(keepingCapacity:true)
     }
 }
+// Keep the private log authoritative. Browsers can only read the planner copy.
+var reviewFile: URL? {
+    guard let root = UserDefaults.standard.string(forKey:folderKey) else {return nil}
+    return URL(fileURLWithPath:root).appendingPathComponent("活动记录/bloom-activity.json")
+}
+func containsHistory(_ current:BloomLog, _ prior:BloomLog) -> Bool {
+    guard Meter(log:prior).isValid(), prior.intervals.count <= current.intervals.count else {return false}
+    guard let last = prior.intervals.last else {return true}
+    let i = prior.intervals.count - 1, row = current.intervals[i]
+    return row[0] == last[0] && row[2] == last[2] && row[1] >= last[1]
+        && current.intervals.prefix(i).elementsEqual(prior.intervals.dropLast())
+}
+func exportReview(_ log:BloomLog, to target:URL, remove:Bool = false) throws {
+    let fm = FileManager.default, folder = target.deletingLastPathComponent()
+    if !remove {
+        try fm.createDirectory(at:folder,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+    }
+    if fm.fileExists(atPath:folder.path) {
+        guard try folder.resourceValues(forKeys:[.isSymbolicLinkKey]).isSymbolicLink != true else {
+            throw CocoaError(.fileWriteNoPermission)
+        }
+    }
+    if fm.fileExists(atPath:target.path) {
+        let attrs = try target.resourceValues(forKeys:[.isSymbolicLinkKey,.isRegularFileKey])
+        guard attrs.isSymbolicLink != true, attrs.isRegularFile == true else {throw CocoaError(.fileWriteNoPermission)}
+        let old = try JSONDecoder().decode(BloomLog.self,from:Data(contentsOf:target))
+        guard containsHistory(log,old) else {throw CocoaError(.fileWriteFileExists)}
+        if remove {try fm.trashItem(at:target,resultingItemURL:nil);return}
+        if old.intervals == log.intervals {return}
+    }
+    if remove {return}
+    try JSONEncoder().encode(log).write(to:target,options:.atomic)
+    try fm.setAttributes([.posixPermissions:0o600],ofItemAtPath:target.path)
+}
+let exportQueue = DispatchQueue(label:"local.riye.review")
+let revealItem = NSMenuItem()
+func publishReview(_ log:BloomLog, remove:Bool = false) {
+    guard let target = reviewFile else {return}
+    exportQueue.async {
+        let ok: Bool
+        do {try exportReview(log,to:target,remove:remove);ok = true}
+        catch {ok = false}
+        DispatchQueue.main.async {
+            guard reviewFile == target else {return}
+            revealItem.title = ok ? label("显示活动文件","Reveal activity file","記録ファイルを表示")
+                : label("回顾同步失败 · 检查文件夹","Review sync failed · Check folder","同期失敗 · フォルダを確認")
+        }
+    }
+}
+
 let activityFile = directory.appendingPathComponent("bloom-activity.json")
 let activityItem = NSMenuItem()
 var meter = Meter(), lastWrite = 0
@@ -159,6 +215,7 @@ func writeActivity() throws {
     try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
     try JSONEncoder().encode(meter.log).write(to:activityFile,options:.atomic)
     try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:activityFile.path)
+    publishReview(meter.log)
     lastWrite = Int(Date().timeIntervalSince1970)
 }
 func activityError(_ error:Error) {
@@ -195,7 +252,10 @@ extension Actions {
             activityState(true)
         } catch {activityError(error)}
     }
-    @objc func showActivity() {NSWorkspace.shared.activateFileViewerSelecting([activityFile])}
+    @objc func showActivity() {
+        guard let target = reviewFile else {chooseFolder();return}
+        NSWorkspace.shared.activateFileViewerSelecting([target])
+    }
     @objc func deleteActivity() {
         let alert = NSAlert()
         alert.messageText = label("停止记录并将活动文件移到废纸篓？","Stop recording and move activity to Trash?","記録を停止してファイルをゴミ箱に移動しますか？")
@@ -205,7 +265,10 @@ extension Actions {
         activityState(false)
         do {
             if FileManager.default.fileExists(atPath:activityFile.path) {
+                let previous = try JSONDecoder().decode(BloomLog.self,from:Data(contentsOf:activityFile))
+                guard Meter(log:previous).isValid() else {throw CocoaError(.fileReadCorruptFile)}
                 try FileManager.default.trashItem(at:activityFile,resultingItemURL:nil)
+                publishReview(previous,remove:true)
             }
             meter = Meter()
         } catch {activityError(error)}
@@ -225,9 +288,15 @@ menu.addItem(.separator())
 activityItem.target = actions
 activityItem.action = #selector(Actions.toggleActivity)
 menu.addItem(activityItem)
-menu.addItem(withTitle:label("显示活动文件","Reveal activity file","記録ファイルを表示"),action:#selector(Actions.showActivity),keyEquivalent:"").target = actions
+revealItem.title = label("显示活动文件","Reveal activity file","記録ファイルを表示")
+revealItem.target = actions
+revealItem.action = #selector(Actions.showActivity)
+menu.addItem(revealItem)
 menu.addItem(withTitle:label("清除活动记录…","Clear activity…","記録を消去…"),action:#selector(Actions.deleteActivity),keyEquivalent:"").target = actions
-if UserDefaults.standard.bool(forKey:activityKey) {actions.toggleActivity()} else {activityState(false)}
+// Start after the run loop is ready for macOS permission prompts.
+DispatchQueue.main.async {
+    if UserDefaults.standard.bool(forKey:activityKey) {actions.toggleActivity()} else {activityState(false)}
+}
 func observeActivityBoundary(_ center:NotificationCenter, _ off:Notification.Name, _ on:Notification.Name) {
     for event in [off,on] {
         _ = center.addObserver(forName:event,object:nil,queue:.main) { note in

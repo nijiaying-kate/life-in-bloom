@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v1.4.1 — Activity file sync
+
+- The Mac helper syncs activity to the selected planner folder. Review refreshes on return. Conflicting files are preserved.
+- Mac 助手自动同步活动记录到所选生活记录文件夹，回到回顾页时刷新，遇到冲突保留原文件。
+- Mac の記録を選択したフォルダへ自動同期し、振り返りに戻ると更新します。競合するファイルは上書きしません。
+
 ## v1.4.0 — Activity review
 
 - Optional Mac activity tracking, daily to yearly summaries and a timeline in Review. Off by default.
