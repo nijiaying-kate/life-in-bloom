@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v1.4.0 — Activity review
+
+- Optional Mac activity tracking, daily to yearly summaries and a timeline in Review. Off by default.
+- Mac 可选活动记录，默认关闭。回顾页新增日视图、分类统计和时间轴，支持周、月、年汇总。
+- Mac の記録機能は初期設定でオフです。振り返りに日表示、分類別集計、タイムラインを追加しました。
+
 ## v1.3.1 — Multiline quick entry
 
 - Task fields grow to three lines and quick notes to eight, then scroll. Enter saves, Shift + Enter inserts a line break. Drafts retain line breaks.

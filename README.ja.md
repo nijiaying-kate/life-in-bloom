@@ -4,13 +4,17 @@
 
 昨日の続きを、今日の予定のそばに。ふと思いついたことも一緒に残せる、日々の手帳です。
 
-[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.3.1 開発の歩み](CHANGELOG.md)
+[ブラウザで使う](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.4.0 開発の歩み](CHANGELOG.md)
 
 > 「日々、咲く。」が毎日の暮らしに役立ったら、GitHub で応援していただけるとうれしいです。
 >
 > [⭐ スターを付ける](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 作者をフォロー](https://github.com/nijiaying-kate)
 
 ![サンプルデータを使った今日の画面](today.png)
+
+## v1.4.0
+
+Mac の Bloom メニューで記録を開始し、記録ファイルを表示して、振り返りで bloom-activity.json を選びます。Chrome と Edge は連携したファイルを更新でき、他のブラウザでは手動で読み込めます。Windows は読み取りのみです。時間帯と分類だけをローカルに保存し、URL やタイトルは記録しません。停止と消去は Mac メニューから行います。ページの接続解除は読み取りだけを停止します。
 
 ## Mac・Windows にインストール
 

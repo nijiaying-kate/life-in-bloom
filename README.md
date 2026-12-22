@@ -4,13 +4,17 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.3.1 — Multiline quick entry](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.4.0 — Activity review](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
 > [⭐ Star the project](https://github.com/nijiaying-kate/life-in-bloom) · [♡ Follow the creator](https://github.com/nijiaying-kate)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
+
+## v1.4.0
+
+In the Mac Bloom menu, enable Record activity and reveal bloom-activity.json. Select it in Review. Chrome and Edge can refresh a linked file. Other browsers can import a snapshot. Windows supports reading only. The helper stores local time intervals and categories, never browser URLs or titles. Pause or clear from the Mac menu. Disconnecting the page only stops reading.
 
 ## Install on Mac or Windows
 

@@ -4,13 +4,17 @@
 
 一个以天为单位的个人日程与生活记录工具。把昨天的进度、今天的安排和接下来两天的计划放在一起，也给随手写下的想法留个位置。
 
-[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.3.1 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
+[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v1.4.0 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
 
 > 如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上支持这个项目。
 >
 > [⭐ Star 项目](https://github.com/nijiaying-kate/life-in-bloom) · [♡ 关注作者](https://github.com/nijiaying-kate)
 
 ![今日安排示例](today.png)
+
+## v1.4.0
+
+在 Mac 的 Bloom 菜单中开启活动记录，点击「显示活动文件」，在回顾页选择 bloom-activity.json。Chrome 和 Edge 可刷新已授权文件，其他浏览器可导入快照。Windows 仅读取。助手只在本地保存时段和分类，不记录浏览器网址或标题。暂停或清除请用 Mac 菜单，网页断开仅停止读取。
 
 ## 在 Mac 和 Windows 上安装
 

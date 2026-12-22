@@ -99,8 +99,119 @@ class Actions:NSObject {
         }
     }
     @objc func refresh(){sync()}
-    @objc func stop(){clearCache();app.terminate(nil)}
+    @objc func stop(){if activityItem.state == .on {try? writeActivity()};clearCache();app.terminate(nil)}
 }
+// Private, category-only activity intervals in Unix seconds. Never read window titles.
+struct BloomLog: Codable {
+    let schema: String
+    var intervals: [[Int]]
+    mutating func append(_ start:Int, _ end:Int, _ kind:Int) {
+        let a = max(start, intervals.last?[1] ?? start)
+        guard end > a else {return}
+        if let last = intervals.last, last[1] == a && last[2] == kind {
+            intervals[intervals.count-1][1] = end
+        } else { intervals.append([a,end,kind]) }
+    }
+}
+func category(_ id:String) -> Int {
+    switch id {
+    case "com.apple.Safari","com.google.Chrome","com.microsoft.edgemac","org.mozilla.firefox","company.thebrowser.Browser","com.brave.Browser": return 0
+    case "com.apple.dt.Xcode","com.microsoft.VSCode","com.apple.Terminal","com.googlecode.iterm2": return 1
+    case "com.microsoft.Word","com.microsoft.Excel","com.microsoft.Powerpoint","com.apple.iWork.Pages","com.apple.iWork.Numbers","com.apple.iWork.Keynote": return 2
+    case "org.zotero.zotero","com.apple.iBooksX","com.apple.Preview": return 3
+    default: return 4
+    }
+}
+struct Meter {
+    var log = BloomLog(schema:"bloom-activity-1", intervals:[])
+    var previous:Int?, pending = BloomLog(schema:"pending",intervals:[])
+    func isValid() -> Bool {
+        var end = 0
+        for r in log.intervals {
+            guard r.count == 3, r[0] >= end, r[1] > r[0], (0...5).contains(r[2]) else {return false}
+            end = r[1]
+        }
+        return log.schema == "bloom-activity-1"
+    }
+    mutating func reset() { previous = nil; pending.intervals.removeAll() }
+    mutating func sample(_ t:Int, _ age:Double, _ kind:Int) {
+        defer {previous = t}
+        guard let a = previous, t > a, t-a <= 3 else {reset();return}
+        pending.append(a,t,kind)
+        let idle = age >= 180
+        guard idle || age < Double(t-a) else {return}
+        for r in pending.intervals {log.append(r[0],r[1],idle ? 5 : r[2])}
+        pending.intervals.removeAll(keepingCapacity:true)
+    }
+}
+let activityFile = directory.appendingPathComponent("bloom-activity.json")
+let activityItem = NSMenuItem()
+var meter = Meter(), lastWrite = 0
+var activityBlocked = Set<String>()
+let activityKey = "BloomRecordActivity"
+func activityState(_ on:Bool) {
+    activityItem.state = on ? .on : .off
+    activityItem.title = on ? label("暂停活动记录","Pause activity","記録を一時停止") : label("开启活动记录","Record activity","アクティビティを記録")
+    UserDefaults.standard.set(on,forKey:activityKey)
+    meter.reset()
+}
+func writeActivity() throws {
+    try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+    try JSONEncoder().encode(meter.log).write(to:activityFile,options:.atomic)
+    try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:activityFile.path)
+    lastWrite = Int(Date().timeIntervalSince1970)
+}
+func activityError(_ error:Error) {
+    activityState(false)
+    NSAlert(error:error).runModal()
+}
+func tickActivity() {
+    guard activityItem.state == .on, activityBlocked.isEmpty else {return}
+    guard let id = NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
+          id != "com.apple.loginwindow" else {meter.reset();return}
+    let age = CGEventSource.secondsSinceLastEventType(.combinedSessionState,eventType:CGEventType(rawValue:UInt32.max)!)
+    guard age.isFinite, age >= 0 else {meter.reset();return}
+    let t = Int(Date().timeIntervalSince1970)
+    meter.sample(t,age,category(id))
+    if t-lastWrite >= 30 {
+        guard FileManager.default.fileExists(atPath:activityFile.path) else {activityState(false);return}
+        do {try writeActivity()} catch {activityError(error)}
+    }
+}
+extension Actions {
+    @objc func toggleActivity() {
+        do {
+            if activityItem.state == .on {
+                try writeActivity()
+                activityState(false)
+                return
+            }
+            if FileManager.default.fileExists(atPath:activityFile.path) {
+                let saved = try JSONDecoder().decode(BloomLog.self,from:Data(contentsOf:activityFile))
+                guard Meter(log:saved).isValid() else {throw CocoaError(.fileReadCorruptFile)}
+                meter.log = saved
+            } else {meter = Meter()}
+            try writeActivity()
+            activityState(true)
+        } catch {activityError(error)}
+    }
+    @objc func showActivity() {NSWorkspace.shared.activateFileViewerSelecting([activityFile])}
+    @objc func deleteActivity() {
+        let alert = NSAlert()
+        alert.messageText = label("停止记录并将活动文件移到废纸篓？","Stop recording and move activity to Trash?","記録を停止してファイルをゴミ箱に移動しますか？")
+        alert.addButton(withTitle:label("取消","Cancel","キャンセル"))
+        alert.addButton(withTitle:label("移到废纸篓","Move to Trash","ゴミ箱に移動"))
+        guard alert.runModal() == .alertSecondButtonReturn else {return}
+        activityState(false)
+        do {
+            if FileManager.default.fileExists(atPath:activityFile.path) {
+                try FileManager.default.trashItem(at:activityFile,resultingItemURL:nil)
+            }
+            meter = Meter()
+        } catch {activityError(error)}
+    }
+}
+
 let actions = Actions()
 let menu = NSMenu()
 loginItem.target = actions
@@ -110,6 +221,28 @@ menu.addItem(loginItem)
 for (name,action) in [(label("选择生活记录文件夹…","Choose planner folder…","記録フォルダを選択…"),#selector(Actions.chooseFolder)),(label("立即同步","Refresh","今すぐ更新"),#selector(Actions.refresh)),(label("在 Finder 中显示日历文件","Reveal calendar file in Finder","Finder で表示"),#selector(Actions.reveal)),(label("停止并清除日历缓存","Stop and clear cache","停止してキャッシュを消去"),#selector(Actions.stop))] {
     menu.addItem(withTitle:name,action:action,keyEquivalent:"").target = actions
 }
+menu.addItem(.separator())
+activityItem.target = actions
+activityItem.action = #selector(Actions.toggleActivity)
+menu.addItem(activityItem)
+menu.addItem(withTitle:label("显示活动文件","Reveal activity file","記録ファイルを表示"),action:#selector(Actions.showActivity),keyEquivalent:"").target = actions
+menu.addItem(withTitle:label("清除活动记录…","Clear activity…","記録を消去…"),action:#selector(Actions.deleteActivity),keyEquivalent:"").target = actions
+if UserDefaults.standard.bool(forKey:activityKey) {actions.toggleActivity()} else {activityState(false)}
+func observeActivityBoundary(_ center:NotificationCenter, _ off:Notification.Name, _ on:Notification.Name) {
+    for event in [off,on] {
+        _ = center.addObserver(forName:event,object:nil,queue:.main) { note in
+            meter.reset()
+            if note.name == off {activityBlocked.insert(off.rawValue)}
+            else {activityBlocked.remove(off.rawValue)}
+        }
+    }
+}
+let workspaceEvents = NSWorkspace.shared.notificationCenter
+observeActivityBoundary(workspaceEvents,NSWorkspace.willSleepNotification,NSWorkspace.didWakeNotification)
+observeActivityBoundary(workspaceEvents,NSWorkspace.screensDidSleepNotification,NSWorkspace.screensDidWakeNotification)
+observeActivityBoundary(workspaceEvents,NSWorkspace.sessionDidResignActiveNotification,NSWorkspace.sessionDidBecomeActiveNotification)
+observeActivityBoundary(DistributedNotificationCenter.default(),Notification.Name("com.apple.screenIsLocked"),Notification.Name("com.apple.screenIsUnlocked"))
+Timer.scheduledTimer(withTimeInterval:1,repeats:true){_ in tickActivity()}
 status.menu = menu
 status.button?.title = "Bloom"
 store.requestFullAccessToEvents { granted,_ in
