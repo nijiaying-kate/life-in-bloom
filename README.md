@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.5.0 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.5.1 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,7 +12,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.5.0 · in order
+## v2.5.1 · in order
 
 New items appear immediately. Opt-in automation waits about three seconds after edits. Updated helpers share 10 Codex batches per local day per OS user across manual and automatic requests. Up to 20 records per batch. Background and automatic batches allow 6,000 serialized characters. Failures count and pause automation. Counts in ~/.life-in-bloom/usage limit batches, not account tokens.
 

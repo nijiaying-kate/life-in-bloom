@@ -1,5 +1,9 @@
 # Life in Bloom
 
+## v2.5.1 — 截止日期排序 · Deadline order · 期限順
+
+Starred items come first. Each group defaults to earliest deadline first, with undated items last. Pending items follow the same rule.
+
 ## v2.5.0 — 后台助手 · Background helper · バックグラウンド助手
 
 Optional login startup with temporary numeric approval. Codex requests share a local ten-batch daily limit across helper restarts. No persistent browser pairing.
