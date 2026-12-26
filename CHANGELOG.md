@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.2.1 — 理一理 · in order · ととのう
+
+- Star and pin or move a row to Trash. Actions split from a single record keep their own flags in the browser’s AI cache.
+- 每行可标星置顶或移入回收站。拆分事项独立操作，状态仅保存在本机 AI 缓存中。
+- 行ごとにスターで固定したり、ゴミ箱に移したりできます。分割した項目の状態はブラウザ内の AI キャッシュに保存します。
+
 ## v2.2.0 — 理一理 · in order · ととのう
 
 - Sort and filter open items by category, dates and status. Completed records stay in history and are excluded from AI requests.
