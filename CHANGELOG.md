@@ -1,5 +1,9 @@
 # Life in Bloom
 
+## v2.3.0 — 完整备份 · Portable backups · バックアップの拡張
+
+Daily snapshots and manual exports now restore AI results and individual edits alongside original records. Legacy imports warn before replacing results. Device permissions and authentication stay separate.
+
 ## v2.2.3 — 理一理 · in order · ととのう
 
 - Removed the secondary tools page. The table and AI settings remain available.

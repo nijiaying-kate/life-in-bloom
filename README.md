@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.3 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.3.0 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,11 +12,11 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.2.3 · in order
+## v2.3.0 · in order
 
 Click a category label or right-click a row to change its category. Select Automatic to undo the override. Categories for split actions are stored separately in the browser’s AI cache.
 
-A sortable table of open items. Filter by Studies, Job search or Interests, search original text, and expand a title to check sources. Completing an individual suggestion from a note or multi-action record affects only this browser’s AI cache.
+A sortable table of open items. Filter by Studies, Job search or Interests, search original text, and expand a title to check sources. Completing an individual suggestion from a note or multi-action record leaves the source unchanged.
 
 AI is optional. Default: Codex CLI with your ChatGPT sign-in and Codex allowance. No automatic API fallback. Requires Node.js 22+ and a recent Codex CLI on PATH.
 
@@ -26,11 +26,11 @@ AI is optional. Default: Codex CLI with your ChatGPT sign-in and Codex allowance
 
 
 Optional: add `--confirm` when starting Codex mode, select Terminal approval → Request local approval and enter `yes` in the terminal only if both numbers match. Try three records before organizing the rest.
-OpenAI receives record text, progress, dates and status with URLs reduced to hostnames. Avoid sensitive content. No calendar feed, activity logs, backups or drafts are attached. AI suggestions can be wrong. Results and source snapshots are cached in this browser outside backups. Clear them under AI organizer. The helper uses loopback only, an in-memory key, a fresh pairing code and up to 60 model requests per launch. Never share the code or expose the port.
+OpenAI receives record text, progress, dates and status with URLs reduced to hostnames. Avoid sensitive content. No calendar feed, activity logs, backups or drafts are attached. AI suggestions can be wrong. Results and source snapshots are cached in this browser and included in backups. Clear them under AI organizer. The helper uses loopback only, an in-memory key, a fresh pairing code and up to 60 model requests per launch. Never share the code or expose the port.
 
 ## v1.5.0
 
-The table opens directly. Folder snapshots include original records and task fields. AI results and changes to individual split actions remain in the browser and are cleared on restore.
+Daily snapshots and exports include AI results, categories, stars, completion and Trash. On another computer restore data.json in Settings, then reconnect the private folder and calendar. Older backups lack AI results. Keep plaintext backups private. Pairing codes and API keys are excluded.
 
 ## Optional OfferFlow connection
 
