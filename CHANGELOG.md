@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.2.2 — 理一理 · in order · ととのう
+
+- Click a category or right-click a row to reassign it. Choose Automatic to resume classification.
+- 点击分类标签或右键点击事项行，更改分类或恢复自动分类。
+- 分類ラベルのクリックまたは行の右クリックで分類を変更できます。「自動分類」で元に戻せます。
+
 ## v2.2.1 — 理一理 · in order · ととのう
 
 - Star and pin or move a row to Trash. Actions split from a single record keep their own flags in the browser’s AI cache.

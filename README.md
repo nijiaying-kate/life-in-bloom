@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.0 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.2 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,7 +12,9 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.2.0 · in order
+## v2.2.2 · in order
+
+Click a category label or right-click a row to change its category. Select Automatic to undo the override. Categories for split actions are stored separately in the browser’s AI cache.
 
 A sortable table of open items. Filter by Studies, Job search or Interests, search original text, and expand a title to check sources. Completing an individual suggestion from a note or multi-action record affects only this browser’s AI cache.
 
