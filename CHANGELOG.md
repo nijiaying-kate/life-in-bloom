@@ -1,5 +1,9 @@
 # Life in Bloom
 
+## v2.5.0 — 后台助手 · Background helper · バックグラウンド助手
+
+Optional login startup with temporary numeric approval. Codex requests share a local ten-batch daily limit across helper restarts. No persistent browser pairing.
+
 ## v2.4.1 — 自动整理 · Automatic batches · 自動整理
 
 Up to 10 automatic batches per local day and 20 records per batch. Restart the updated helper for larger batches. Older helpers still accept six.

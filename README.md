@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.4.1 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.5.0 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,9 +12,13 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.4.1 · in order
+## v2.5.0 · in order
 
-New records appear first as Pending AI. Windows on the same origin and browser profile share changes. After pairing, opt in for this session. Each profile allows 10 automatic batches per local day, each up to 20 records and 6,000 serialized characters. Failures count and pause automation. Manual requests require separate confirmation. This is not a token or account-wide cap.
+New items appear immediately. Opt-in automation waits about three seconds after edits. Updated helpers share 10 Codex batches per local day per OS user across manual and automatic requests. Up to 20 records per batch. Background and automatic batches allow 6,000 serialized characters. Failures count and pause automation. Counts in ~/.life-in-bloom/usage limit batches, not account tokens.
+
+**Optional Codex background helper** · Sign in to Codex CLI and stop any older helper. On Mac run `python3 background-mac.py` from the project with Swift installed. Run again to update or append `remove` to uninstall. On Windows use Task Scheduler to start node.exe at logon for the current interactive user only. Pass the quoted absolute path to smart.mjs followed by `--background`. Ensure Codex is on PATH. Stop and delete the task to uninstall.
+
+Choose in order → AI organizer → Request local approval. Approve only requests you initiated with matching six-digit numbers. Background sessions last up to 12 hours. Reloading requires another approval. Disconnect at any time. Enable automatic sending after each pairing. The helper does not persist the code. Other pages on the same origin share the site boundary. Reject unexpected prompts. The steps below are for running without the background helper.
 
 Click a category label or right-click a row to change its category. Select Automatic to undo the override. Categories for split actions are stored separately in the browser’s AI cache.
 
@@ -27,8 +31,8 @@ AI is optional. Default: Codex CLI with your ChatGPT sign-in and Codex allowance
 3. Confirm Send & organize to include unprocessed and changed records, excluding completed tasks. Optional automatic sending applies to subsequent edits this session. Language changes pause automation. Expand results to check the original before editing. Stop with Ctrl+C.
 
 
-Optional: add `--confirm` when starting Codex mode, select Terminal approval → Request local approval and enter `yes` in the terminal only if both numbers match. Try three records before organizing the rest.
-OpenAI receives record text, progress, dates and status with URLs reduced to hostnames. Avoid sensitive content. No calendar feed, activity logs, backups or drafts are attached. AI suggestions can be wrong. Results and source snapshots are cached in this browser and included in backups. Clear them under AI organizer. The helper uses loopback only, an in-memory key, a fresh pairing code and up to 60 model requests per launch. Never share the code or expose the port.
+Optional: add `--confirm` when starting Codex mode, select Request local approval and enter `yes` in the terminal only if both numbers match. Try three records before organizing the rest.
+OpenAI receives record text, progress, dates and status with URLs reduced to hostnames. Avoid sensitive content. No calendar feed, activity logs, backups or drafts are attached. AI suggestions can be wrong. Results and source snapshots are cached in this browser and included in backups. Clear them under AI organizer. The helper uses loopback only, an in-memory key and temporary pairing. Never share the code or expose the port.
 
 ## v1.5.0
 
