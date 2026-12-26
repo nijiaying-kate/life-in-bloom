@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.0.0 — Smart Overview
+
+- Optional local OpenAI helper, incremental organization and source review. Basic Overview remains available.
+- 新增可选的本机 AI 助手、增量整理及原文核对，保留基础一览。
+- 任意のローカル AI 助手、差分整理、原文の確認を追加。基本一覧は引き続き利用できます。
+
 ## v1.5.0 — Overview
 
 - Optional local OfferFlow link · 可选本机联动 · 任意のローカル連携
