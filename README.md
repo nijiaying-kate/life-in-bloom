@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.2 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.3 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,7 +12,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.2.2 · in order
+## v2.2.3 · in order
 
 Click a category label or right-click a row to change its category. Select Automatic to undo the override. Categories for split actions are stored separately in the browser’s AI cache.
 
@@ -30,7 +30,7 @@ OpenAI receives record text, progress, dates and status with URLs reduced to hos
 
 ## v1.5.0
 
-Capture freely. Plan calmly. Live with clarity. Under in order → More tools, preview suggestions and check only the fields to apply. Undo the last batch before reloading or editing its records. Track deadlines separately from plans and email dates. Repeats create one future task on completion. Weekdays mean Monday to Friday. No external AI or URL fetching.
+The table opens directly. Folder snapshots include original records and task fields. AI results and changes to individual split actions remain in the browser and are cleared on restore.
 
 ## Optional OfferFlow connection
 

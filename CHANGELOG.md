@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.2.3 — 理一理 · in order · ととのう
+
+- Removed the secondary tools page. The table and AI settings remain available.
+- 移除「更多工具」入口与旧页面，保留表格和智能整理。
+- 「その他の機能」と旧画面を削除し、表と AI 整理を維持しました。
+
 ## v2.2.2 — 理一理 · in order · ととのう
 
 - Click a category or right-click a row to reassign it. Choose Automatic to resume classification.
