@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.1.0 — Smart Overview](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.2.0 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,13 +12,15 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.1.0 · Smart Overview
+## v2.2.0 · in order
+
+A sortable table of open items. Filter by Studies, Job search or Interests, search original text, and expand a title to check sources. Completing an individual suggestion from a note or multi-action record affects only this browser’s AI cache.
 
 AI is optional. Default: Codex CLI with your ChatGPT sign-in and Codex allowance. No automatic API fallback. Requires Node.js 22+ and a recent Codex CLI on PATH.
 
 1. Download [smart.mjs](smart.mjs), sign in with `codex login` using ChatGPT and run `node smart.mjs`. For separately billed OpenAI API access only, select API and run `node smart.mjs --api`. Enter your own API key only at the hidden terminal prompt.
-2. In the [hosted planner](https://nijiaying-kate.github.io/life-in-bloom/), open Overview → AI organizer. Allow local network access and paste only the temporary pairing code. For the OfferFlow page at `http://127.0.0.1:5173/bloom/`, start with `node smart.mjs --local` instead.
-3. Confirm Send & organize to include unprocessed and changed records, including completed tasks. Optional automatic sending applies to subsequent edits this session. Language changes pause automation. Expand results to check the original before editing. Stop with Ctrl+C.
+2. In the [hosted planner](https://nijiaying-kate.github.io/life-in-bloom/), open in order → AI organizer. Allow local network access and paste only the temporary pairing code. For the OfferFlow page at `http://127.0.0.1:5173/bloom/`, start with `node smart.mjs --local` instead.
+3. Confirm Send & organize to include unprocessed and changed records, excluding completed tasks. Optional automatic sending applies to subsequent edits this session. Language changes pause automation. Expand results to check the original before editing. Stop with Ctrl+C.
 
 
 Optional: add `--confirm` when starting Codex mode, select Terminal approval → Request local approval and enter `yes` in the terminal only if both numbers match. Try three records before organizing the rest.
@@ -26,7 +28,7 @@ OpenAI receives record text, progress, dates and status with URLs reduced to hos
 
 ## v1.5.0
 
-Capture freely. Plan calmly. Live with clarity. In Overview, preview suggestions and check only the fields to apply. Undo the last batch before reloading or editing its records. Track deadlines separately from plans and email dates. Repeats create one future task on completion. Weekdays mean Monday to Friday. No external AI or URL fetching.
+Capture freely. Plan calmly. Live with clarity. Under in order → More tools, preview suggestions and check only the fields to apply. Undo the last batch before reloading or editing its records. Track deadlines separately from plans and email dates. Repeats create one future task on completion. Weekdays mean Monday to Friday. No external AI or URL fetching.
 
 ## Optional OfferFlow connection
 

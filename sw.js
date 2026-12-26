@@ -1,5 +1,5 @@
 // Bump VERSION with the HTML application-version when publishing a new shell.
-const VERSION = '2.1.0'
+const VERSION = '2.2.0'
 const prefix = 'life-in-bloom-shell-'
 const name = prefix + VERSION
 const url = (path) => new URL(path, self.registration.scope).href

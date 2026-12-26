@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.2.0 — 理一理 · in order · ととのう
+
+- Sort and filter open items by category, dates and status. Completed records stay in history and are excluded from AI requests.
+- 未完成事项以表格呈现，支持学业、求职和兴趣筛选。已完成的记录保留在历史中，不再提交给 AI。
+- 未完了の項目を表で表示し、学業・就活・趣味で絞り込めます。完了済みの記録は履歴に残り、AI には送信されません。
+
 ## v2.1.0 — Codex
 
 - Default to local Codex with ChatGPT sign-in. Metered API is opt-in only.
