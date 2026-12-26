@@ -1,5 +1,9 @@
 # Life in Bloom
 
+## v2.4.1 — 自动整理 · Automatic batches · 自動整理
+
+Up to 10 automatic batches per local day and 20 records per batch. Restart the updated helper for larger batches. Older helpers still accept six.
+
 ## v2.4.0 — 实时同步 · Live updates · リアルタイム同期
 
 Show pending items immediately, sync open windows and limit opt-in automation to three batches per browser profile per day.

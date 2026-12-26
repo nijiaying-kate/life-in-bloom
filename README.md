@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.4.0 — in order](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.4.1 — in order](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,9 +12,9 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.4.0 · in order
+## v2.4.1 · in order
 
-New records appear first as Pending AI. Windows on the same origin and browser profile share changes. After pairing, opt in for this session. Each profile allows three automatic batches per local day, each up to three records and 6,000 serialized characters. Failures count and pause automation. Manual requests require separate confirmation. This is not a token or account-wide cap.
+New records appear first as Pending AI. Windows on the same origin and browser profile share changes. After pairing, opt in for this session. Each profile allows 10 automatic batches per local day, each up to 20 records and 6,000 serialized characters. Failures count and pause automation. Manual requests require separate confirmation. This is not a token or account-wide cap.
 
 Click a category label or right-click a row to change its category. Select Automatic to undo the override. Categories for split actions are stored separately in the browser’s AI cache.
 

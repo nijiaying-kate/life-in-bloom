@@ -118,11 +118,11 @@ export function assistant(key, local=false, run=key?analyze:codex, approve=false
       const input=JSON.parse(body)
       if(input.check===true){
         if(!key)await codex()
-        return end(200,{ready:true,provider:key?'api':'codex'})
+        return end(200,{ready:true,maxRecords:20,provider:key?'api':'codex'})
       }
       if(input.provider!==(key?'api':'codex'))return end(409)
       const {records,language}=input
-      if(!['zh','en','ja'].includes(language)||!Array.isArray(records)||!records.length||records.length>6||
+      if(!['zh','en','ja'].includes(language)||!Array.isArray(records)||!records.length||records.length>20||
         records.some(x=>typeof x?.text!=='string'))return end(400)
       if(busy||remaining<=0)return end(429)
       busy=true
