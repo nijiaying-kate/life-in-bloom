@@ -1,5 +1,11 @@
 # Life in Bloom
 
+## v2.1.0 — Codex
+
+- Default to local Codex with ChatGPT sign-in. Metered API is opt-in only.
+- 默认使用本机 Codex，单独计费的 API 需手动选择。
+- ローカルの Codex を標準に変更。従量制 API は選択した場合のみ使用します。
+
 ## v2.0.0 — Smart Overview
 
 - Optional local OpenAI helper, incremental organization and source review. Basic Overview remains available.

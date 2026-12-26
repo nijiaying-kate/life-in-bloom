@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.0.0 — Smart Overview](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v2.1.0 — Smart Overview](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
@@ -12,14 +12,16 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
 
-## v2.0.0 · Smart Overview
+## v2.1.0 · Smart Overview
 
-Optional. The planner works without AI. You need your own billed OpenAI API account and Node.js 22+ on your computer. A ChatGPT subscription alone is not an API key.
+AI is optional. Default: Codex CLI with your ChatGPT sign-in and Codex allowance. No automatic API fallback. Requires Node.js 22+ and a recent Codex CLI on PATH.
 
-1. Download [smart.mjs](smart.mjs) and run `node smart.mjs` in its folder. Enter your API key at the hidden terminal prompt, never in the website. No npm packages required.
+1. Download [smart.mjs](smart.mjs), sign in with `codex login` using ChatGPT and run `node smart.mjs`. For separately billed OpenAI API access only, select API and run `node smart.mjs --api`. Enter your own API key only at the hidden terminal prompt.
 2. In the [hosted planner](https://nijiaying-kate.github.io/life-in-bloom/), open Overview → AI organizer. Allow local network access and paste only the temporary pairing code. For the OfferFlow page at `http://127.0.0.1:5173/bloom/`, start with `node smart.mjs --local` instead.
 3. Confirm Send & organize to include unprocessed and changed records, including completed tasks. Optional automatic sending applies to subsequent edits this session. Language changes pause automation. Expand results to check the original before editing. Stop with Ctrl+C.
 
+
+Optional: add `--confirm` when starting Codex mode, select Terminal approval → Request local approval and enter `yes` in the terminal only if both numbers match. Try three records before organizing the rest.
 OpenAI receives record text, progress, dates and status with URLs reduced to hostnames. Avoid sensitive content. No calendar feed, activity logs, backups or drafts are attached. AI suggestions can be wrong. Results and source snapshots are cached in this browser outside backups. Clear them under AI organizer. The helper uses loopback only, an in-memory key, a fresh pairing code and up to 60 model requests per launch. Never share the code or expose the port.
 
 ## v1.5.0

@@ -4,7 +4,7 @@
 
 一个以天为单位的个人日程与生活记录工具。把昨天的进度、今天的安排和接下来两天的计划放在一起，也给随手写下的想法留个位置。
 
-[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v2.0.0 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
+[在线体验](https://nijiaying-kate.github.io/life-in-bloom/) · v2.1.0 · 在线版与本地版数据分开，Mac 可选接入苹果日历。
 
 > 如果「好好生活」让你的日常轻松了一点，欢迎在 GitHub 上支持这个项目。
 >
@@ -12,14 +12,16 @@
 
 ![今日安排示例](today.png)
 
-## v2.0.0 · 智能一览
+## v2.1.0 · 智能一览
 
-AI 可选。基础功能无需连接。请自备可计费的 OpenAI API 账户和 Node.js 22+，ChatGPT 订阅本身不是 API 密钥。
+智能整理可选。默认使用本机以 ChatGPT 登录的 Codex 额度，失败时不会切换到 API。请使用 Node.js 22+ 和可在终端运行的新版 Codex CLI。
 
-1. 下载 [smart.mjs](smart.mjs)，在文件所在目录运行 `node smart.mjs`。在终端隐藏提示处输入自己的 API 密钥，不要填入网页。无需安装 npm 依赖。
+1. 下载 [smart.mjs](smart.mjs)，运行 `codex login` 用 ChatGPT 登录，然后运行 `node smart.mjs`。仅在自愿使用单独计费的 OpenAI API 时选择 API 并运行 `node smart.mjs --api`，在终端隐藏输入处输入自己的密钥。
 2. 在[线上版](https://nijiaying-kate.github.io/life-in-bloom/)打开「一览 → 智能整理」，允许本地网络访问，只粘贴临时配对码。若使用 OfferFlow 的 `http://127.0.0.1:5173/bloom/`，请改用 `node smart.mjs --local`。
 3. 确认「发送并整理」处理尚未整理或有变化的记录，含已完成项。可选开启本次会话后续增改的自动发送，切换语言后暂停。展开建议核对原文，按 Ctrl+C 停止助手。
 
+
+可选终端确认模式：启动命令加 `--confirm`，点击「终端确认模式 → 请求本机确认」。只有在两端数字一致时才在终端输入 `yes`。可先试 3 条。
 正文、进度、日期和状态会发送给 OpenAI，网址缩减为域名。请避免填写敏感资料。不会附带日历源、活动日志、备份或草稿。AI 可能出错。结果和记录快照缓存在当前浏览器，不进入备份，可在智能整理中清除。助手仅监听本机，密钥仅在内存中，每次启动生成新配对码，最多请求模型 60 次。不要分享配对码或开放端口。
 
 ## v1.5.0
