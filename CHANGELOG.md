@@ -1,5 +1,13 @@
 # Life in Bloom
 
+## v1.5.0 — Overview
+
+- Optional local OfferFlow link · 可选本机联动 · 任意のローカル連携
+
+- Local date suggestions, deadlines, email dates, tags, link collection and recurring tasks. Historical edits require confirmation.
+- 新增一览、截止与邮件日期、标签、链接归集及重复待办。历史整理需逐项选择后确认。
+- 一覧、締切日、メール日付、タグ、リンク集、繰り返しを追加。過去の記録は選択してから適用します。
+
 ## v1.4.1 — Activity file sync
 
 - The Mac helper syncs activity to the selected planner folder. Review refreshes on return. Conflicting files are preserved.

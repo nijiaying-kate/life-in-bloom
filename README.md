@@ -4,13 +4,21 @@ English · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 **好好生活 · 日々、咲く。** A daily planner for picking up where you left off, with room for the things you want to remember.
 
-[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.4.1 — Activity review](CHANGELOG.md)
+[Open the planner](https://nijiaying-kate.github.io/life-in-bloom/) · [v1.5.0 — Overview](CHANGELOG.md)
 
 > If Life in Bloom makes your day a little easier, you can help it grow on GitHub.
 >
 > [⭐ Star the project](https://github.com/nijiaying-kate/life-in-bloom) · [♡ Follow the creator](https://github.com/nijiaying-kate)
 
 ![Today with sample tasks, notes and a two-day preview](today.png)
+
+## v1.5.0
+
+Capture freely. Plan calmly. Live with clarity. In Overview, preview suggestions and check only the fields to apply. Undo the last batch before reloading or editing its records. Track deadlines separately from plans and email dates. Repeats create one future task on completion. Weekdays mean Monday to Friday. No external AI or URL fetching.
+
+## Optional OfferFlow connection
+
+Both apps work on their own. To opt in, put the two source folders next to each other as `offerflow` and `life-in-bloom`. In OfferFlow run `npm ci` and `npm run dev`. Use the same browser profile and open [Tasks](http://127.0.0.1:5173/#plan), choose **连接好好生活**, then **打开本地好好生活**. This uses the local /bloom/ planner, which is separate from GitHub Pages, the installed hosted PWA and standalone files. No records transfer between those origins. Keep the local server running. Task titles, deadlines, planned dates, times and completion are exchanged locally. Disconnect in either app to stop sharing and keep existing records.
 
 ## v1.4.1
 
