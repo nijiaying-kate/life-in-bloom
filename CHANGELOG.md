@@ -1,5 +1,9 @@
 # Life in Bloom
 
+## v2.4.0 — 实时同步 · Live updates · リアルタイム同期
+
+Show pending items immediately, sync open windows and limit opt-in automation to three batches per browser profile per day.
+
 ## v2.3.0 — 完整备份 · Portable backups · バックアップの拡張
 
 Daily snapshots and manual exports now restore AI results and individual edits alongside original records. Legacy imports warn before replacing results. Device permissions and authentication stay separate.
